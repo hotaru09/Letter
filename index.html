@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">💖 <span id="logo-names">Us</span></a>
+    <nav id="nav-menu" class="nav-menu">
+      <a href="#counter">Waktu</a>
+      <a href="#alarm">Alarm</a>
+      <a href="#timeline">Perjalanan</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#game">Game</a>
+      <a href="#letter">Surat</a>
+      <a href="#reasons">Alasan</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="music-btn" class="icon-btn" title="Putar / jeda musik" aria-label="Musik">🎵</button>
+      <button id="theme-btn" class="icon-btn" title="Ganti tema" aria-label="Tema">🌙</button>
+      <button id="burger" class="icon-btn burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content reveal">
+      <p class="hero-small">Sebuah cerita tentang</p>
+      <h1 class="script" id="hero-names">Kamu &amp; Aku</h1>
+      <p class="hero-sub" id="hero-sub">Setiap momen bersamamu adalah hadiah terindah.</p>
+      <div class="hero-buttons">
+        <a href="#timeline" class="btn">Mulai Kenangan ✨</a>
+        <button class="btn btn-ghost" id="love-btn">Kirim Cinta 💌 <span id="love-count">0</span></button>
+      </div>
+    </div>
+    <a href="#counter" class="scroll-down" aria-label="Scroll ke bawah">⌄</a>
+  </section>
+
+  <!-- COUNTER -->
+  <section id="counter" class="section">
+    <h2 class="section-title script reveal">Sudah Berapa Lama Kita Bersama?</h2>
+    <p class="section-sub reveal" id="since-text"></p>
+    <div class="counter-grid reveal">
+      <div class="count-box"><span id="c-years">0</span><small>Tahun</small></div>
+      <div class="count-box"><span id="c-months">0</span><small>Bulan</small></div>
+      <div class="count-box"><span id="c-days">0</span><small>Hari</small></div>
+      <div class="count-box"><span id="c-hours">0</span><small>Jam</small></div>
+      <div class="count-box"><span id="c-minutes">0</span><small>Menit</small></div>
+      <div class="count-box"><span id="c-seconds">0</span><small>Detik</small></div>
+    </div>
+    <p class="total-days reveal">Total <strong id="total-days">0</strong> hari bersama 💕</p>
+    <p class="next-anniv reveal" id="next-anniv"></p>
+  </section>
+
+  <!-- ALARM HARI JADIAN -->
+  <section id="alarm" class="section">
+    <h2 class="section-title script reveal">Alarm Hari Jadian ⏰</h2>
+    <p class="section-sub reveal">Hitung mundur otomatis ke hari spesial kita. Alarm akan berbunyi saat harinya tiba.</p>
+
+    <div class="alarm-next reveal">
+      <p class="an-tag">Alarm berikutnya</p>
+      <h3 class="script" id="an-title">-</h3>
+      <p class="an-date" id="an-date"></p>
+      <div class="an-boxes">
+        <div><b id="an-d">0</b><small>Hari</small></div>
+        <div><b id="an-h">0</b><small>Jam</small></div>
+        <div><b id="an-m">0</b><small>Menit</small></div>
+        <div><b id="an-s">0</b><small>Detik</small></div>
+      </div>
+    </div>
+
+    <div class="alarm-tools reveal">
+      <label class="time-field">Jam alarm otomatis
+        <input type="time" id="alarm-default-time" value="07:00">
+      </label>
+      <button class="btn btn-small" id="notif-btn" type="button">Aktifkan Notifikasi 🔔</button>
+      <button class="btn btn-small btn-ghost" id="alarm-test" type="button">Tes Alarm 🔊</button>
+    </div>
+
+    <form id="alarm-form" class="alarm-form reveal">
+      <input type="text" id="alarm-label" placeholder="Nama alarm (mis. Dinner anniversary)" maxlength="40" required>
+      <input type="date" id="alarm-date" required aria-label="Tanggal alarm">
+      <input type="time" id="alarm-time" value="07:00" required aria-label="Jam alarm">
+      <select id="alarm-repeat" aria-label="Pengulangan">
+        <option value="none">Sekali saja</option>
+        <option value="monthly">Tiap bulan</option>
+        <option value="yearly">Tiap tahun</option>
+      </select>
+      <button class="btn" type="submit">Tambah ⏰</button>
+    </form>
+
+    <ul class="alarm-list" id="alarm-list"></ul>
+    <p class="alarm-hint reveal">💡 Alarm berbunyi selama halaman ini terbuka. Jika halaman sempat tertutup, alarm yang terlewat (maksimal 24 jam) akan muncul saat halaman dibuka lagi.</p>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="section alt">
+    <h2 class="section-title script reveal">Perjalanan Kita</h2>
+    <p class="section-sub reveal">Klik setiap kartu untuk membaca cerita lengkapnya.</p>
+    <div class="timeline" id="timeline-list"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <h2 class="section-title script reveal">Galeri Kenangan</h2>
+    <p class="section-sub reveal">Ketuk foto untuk memperbesar. Gunakan panah atau geser untuk berpindah.</p>
+    <div class="filters reveal" id="gallery-filters"></div>
+    <div class="gallery" id="gallery-grid"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="section alt">
+    <h2 class="section-title script reveal">Game Memori Cinta 🧠💘</h2>
+    <p class="section-sub reveal">Cocokkan semua pasangan kartu dengan langkah sesedikit mungkin!</p>
+    <div class="game-info reveal">
+      <span>Langkah: <strong id="g-moves">0</strong></span>
+      <span>Waktu: <strong id="g-time">0</strong>s</span>
+      <span>Rekor: <strong id="g-best">-</strong></span>
+      <button class="btn btn-small" id="g-reset">Main Ulang 🔄</button>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <p class="game-msg" id="game-msg"></p>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter" class="section">
+    <h2 class="section-title script reveal">Surat Untukmu 💌</h2>
+    <p class="section-sub reveal">Ketuk amplop untuk membukanya.</p>
+    <div class="envelope-wrap reveal">
+      <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Buka surat">
+        <div class="env-flap"></div>
+        <div class="env-body"><span class="env-heart">❤</span></div>
+        <div class="paper" id="paper">
+          <h3 class="script" id="letter-title"></h3>
+          <p id="letter-text"></p>
+          <p class="sign script" id="letter-sign"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section id="reasons" class="section alt">
+    <h2 class="section-title script reveal">Alasan Aku Sayang Kamu</h2>
+    <div class="reason-card reveal">
+      <p id="reason-text">Tekan tombol di bawah untuk melihat alasannya 💗</p>
+    </div>
+    <div class="reason-buttons reveal">
+      <button class="btn" id="reason-btn">Alasan Lainnya 🎲</button>
+      <button class="btn btn-ghost" id="surprise-btn">Kejutan 🎉</button>
+    </div>
+    <p class="section-sub small reveal">Alasan ke-<span id="reason-idx">0</span> dari <span id="reason-total">0</span></p>
+  </section>
+
+  <!-- NOTES -->
+  <section id="notes" class="section">
+    <h2 class="section-title script reveal">Tulis Pesan Kecil 📝</h2>
+    <p class="section-sub reveal">Pesan disimpan di perangkat ini (localStorage).</p>
+    <form id="note-form" class="note-form reveal">
+      <input type="text" id="note-input" placeholder="Tulis sesuatu yang manis..." maxlength="140" required>
+      <button class="btn" type="submit">Simpan 💾</button>
+    </form>
+    <ul class="note-list" id="note-list"></ul>
+  </section>
+
+  <footer class="footer">
+    <p>Dibuat dengan ❤ untuk <span id="footer-name"></span></p>
+    <p class="small">Selamanya bersamamu 💞</p>
+  </footer>
+
+  <!-- MODAL ALARM BERBUNYI -->
+  <div class="modal" id="ring-modal" aria-hidden="true" role="alertdialog" aria-labelledby="ring-title">
+    <div class="modal-box ring-box">
+      <div class="ring-icon" id="ring-emoji">⏰</div>
+      <h3 class="script" id="ring-title"></h3>
+      <p id="ring-text"></p>
+      <small id="ring-note"></small>
+      <div class="ring-buttons">
+        <button class="btn btn-ghost" id="ring-snooze" type="button">Tunda 5 menit 😴</button>
+        <button class="btn" id="ring-stop" type="button">Matikan 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL (timeline) -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+      <div class="modal-emoji" id="modal-emoji"></div>
+      <h3 class="script" id="modal-title"></h3>
+      <small id="modal-date"></small>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lb-close" aria-label="Tutup">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Sebelumnya">‹</button>
+    <figure class="lb-fig">
+      <div class="lb-img" id="lb-img"></div>
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Berikutnya">›</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <audio id="bgm" loop preload="none" src="Sheila_On_7_-_Anugerah_Terindah_Yang_Pernah_Kumiliki_Official_Audio (1).mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
