@@ -106,15 +106,61 @@ const navObs = new IntersectionObserver(entries => {
 }, { rootMargin: "-45% 0px -50% 0px" });
 sections.forEach(s => navObs.observe(s));
 
-/* ---------- Musik ---------- */
-const bgm = $("#bgm"), musicBtn = $("#music-btn");
+/* ---------- Musik (backsound otomatis) ---------- */
+const bgm = $("#bgm"), musicBtn = $("#music-btn"), intro = $("#intro");
+const MUSIC_VOLUME = 0.6;   // 0 sampai 1, ubah sesuai selera
+const MUSIC_MISSING = "File musik tidak ditemukan. Pastikan file mp3 satu folder dengan index.html 🎶";
+bgm.volume = 0;
+$("#intro-title").textContent = `Untuk ${CONFIG.namaPacar} 💖`;
+
+let fadeTimer = null;
+function fadeTo(target, ms = 2500) {
+  clearInterval(fadeTimer);
+  const from = bgm.volume, steps = 25; let i = 0;
+  fadeTimer = setInterval(() => {
+    i++; bgm.volume = Math.min(1, Math.max(0, from + (target - from) * i / steps));
+    if (i >= steps) clearInterval(fadeTimer);
+  }, ms / steps);
+}
+/* Mengembalikan "ok", "blocked" (diblokir browser) atau "missing" (file tidak ada) */
+async function playMusic() {
+  try { await bgm.play(); fadeTo(MUSIC_VOLUME); return "ok"; }
+  catch (err) { return err && err.name === "NotAllowedError" ? "blocked" : "missing"; }
+}
+bgm.addEventListener("play", () => musicBtn.classList.add("playing"));
+bgm.addEventListener("pause", () => musicBtn.classList.remove("playing"));
+
 musicBtn.addEventListener("click", async () => {
   if (bgm.paused) {
-    try { await bgm.play(); musicBtn.classList.add("playing"); }
-    catch { toast("File musik belum ada. Taruh lagu di musik/lagu.mp3 🎶"); }
-  } else { bgm.pause(); musicBtn.classList.remove("playing"); }
+    const r = await playMusic();
+    if (r === "missing") toast(MUSIC_MISSING);
+  } else { bgm.pause(); }
 });
-bgm.addEventListener("error", () => { if (musicBtn.classList.contains("playing")) musicBtn.classList.remove("playing"); });
+
+function openIntro() {
+  intro.classList.add("show"); intro.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#intro-open").focus();
+}
+function closeIntro() {
+  intro.classList.add("hide"); intro.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  setTimeout(() => intro.classList.remove("show", "hide"), 650);
+}
+$("#intro-open").addEventListener("click", async () => {
+  closeIntro();
+  const r = await playMusic();
+  if (r === "missing") toast(MUSIC_MISSING);
+  window.scrollTo(0, 0);
+  setTimeout(() => burstHearts(40), 300);
+});
+
+/* Coba putar otomatis saat halaman dibuka; jika diblokir, tampilkan layar pembuka */
+(async () => {
+  const r = await playMusic();
+  if (r === "blocked") openIntro();
+  else if (r === "missing") toast(MUSIC_MISSING);
+})();
 
 /* ---------- Counter ---------- */
 const start = new Date(CONFIG.tanggalJadian + "T00:00:00");

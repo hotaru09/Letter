@@ -278,6 +278,19 @@ section, footer, header { position: relative; z-index: 1; }
 @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+/* LAYAR PEMBUKA */
+.intro {
+  position: fixed; inset: 0; z-index: 300; display: none; place-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(circle at 25% 20%, var(--primary-2), transparent 50%),
+              radial-gradient(circle at 75% 80%, var(--primary), transparent 50%), var(--bg);
+}
+.intro.show { display: grid; animation: fade .5s; }
+.intro.hide { opacity: 0; transition: opacity .6s; pointer-events: none; }
+.intro-box { max-width: 420px; }
+.intro-heart { font-size: 5rem; animation: pulse 1.4s infinite; }
+.intro h2 { font-size: clamp(2.2rem, 9vw, 3.4rem); color: var(--primary); margin: 6px 0; }
+.intro p { color: var(--muted); margin-bottom: 26px; }
+
 /* ALARM */
 [hidden] { display: none !important; }
 .alarm-next {
